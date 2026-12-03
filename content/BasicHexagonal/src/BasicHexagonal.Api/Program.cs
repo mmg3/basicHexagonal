@@ -2,6 +2,7 @@ using System.Text;
 using BasicHexagonal.Api.Infrastructure;
 using BasicHexagonal.Application.Examples;
 using BasicHexagonal.Infrastructure;
+using BasicHexagonal.Infrastructure.Persistence;
 using FluentValidation;
 using MediatR;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
