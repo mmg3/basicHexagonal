@@ -26,6 +26,9 @@ builder.Services.AddSwaggerGen();
 builder.Services.AddMediatR(configuration =>
     configuration.RegisterServicesFromAssembly(typeof(CreateExample).Assembly));
 builder.Services.AddValidatorsFromAssembly(typeof(CreateExample).Assembly);
+builder.Services.AddTransient(
+    typeof(IPipelineBehavior<,>),
+    typeof(BasicHexagonal.Application.Common.Behaviors.ValidationBehavior<,>));
 
 builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
