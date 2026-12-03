@@ -12,11 +12,30 @@ public static class DependencyInjection
         this IServiceCollection services,
         IConfiguration configuration)
     {
-        var connectionString = configuration.GetConnectionString("DefaultConnection")
-            ?? "Data Source=basic-hexagonal.db";
+        var provider = configuration["Database:Provider"] ?? "Sqlite";
+        var connectionString = configuration.GetConnectionString(provider)
+            ?? throw new InvalidOperationException(
+                $"Connection string 'ConnectionStrings:{provider}' is not configured.");
 
         services.AddDbContext<ExampleDbContext>(options =>
-            options.UseSqlite(connectionString));
+        {
+            switch (provider.Trim().ToLowerInvariant())
+            {
+                case "sqlite":
+                    options.UseSqlite(connectionString);
+                    break;
+                case "sqlserver":
+                    options.UseSqlServer(connectionString);
+                    break;
+                case "postgresql":
+                case "postgres":
+                    options.UseNpgsql(connectionString);
+                    break;
+                default:
+                    throw new InvalidOperationException(
+                        $"Unsupported database provider '{provider}'. Supported providers: Sqlite, SqlServer, PostgreSql.");
+            }
+        });
 
         services.AddScoped<IExampleRepository, EfExampleRepository>();
         return services;
