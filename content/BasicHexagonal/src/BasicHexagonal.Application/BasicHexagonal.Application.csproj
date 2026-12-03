@@ -2,5 +2,6 @@
   <ItemGroup>
     <ProjectReference Include="..\BasicHexagonal.Domain\BasicHexagonal.Domain.csproj" />
     <PackageReference Include="MediatR" />
+    <PackageReference Include="FluentValidation" />
   </ItemGroup>
 </Project>
