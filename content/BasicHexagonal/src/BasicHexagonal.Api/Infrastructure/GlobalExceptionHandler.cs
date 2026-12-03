@@ -15,7 +15,7 @@ public sealed class GlobalExceptionHandler(
 
         var status = exception switch
         {
-            ArgumentException => StatusCodes.Status400BadRequest,
+            ArgumentException or FluentValidation.ValidationException => StatusCodes.Status400BadRequest,
             KeyNotFoundException => StatusCodes.Status404NotFound,
             _ => StatusCodes.Status500InternalServerError
         };
