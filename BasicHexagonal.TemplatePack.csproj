@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <PackageType>Template</PackageType>
+    <PackageId>BasicHexagonal.Templates</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>mmg3</Authors>
+    <Description>ASP.NET Core .NET 10 solution template using basic Hexagonal Architecture (Ports and Adapters).</Description>
+    <PackageTags>dotnet-new;template;hexagonal;clean-architecture;aspnetcore</PackageTags>
+    <IncludeContentInPack>true</IncludeContentInPack>
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <ContentTargetFolders>content</ContentTargetFolders>
+    <IsPackable>true</IsPackable>
+    <NoDefaultExcludes>true</NoDefaultExcludes>
+  </PropertyGroup>
+  <ItemGroup>
+    <Content Include="content\BasicHexagonal\**\*"
+             Pack="true"
+             PackagePath="content\BasicHexagonal\%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

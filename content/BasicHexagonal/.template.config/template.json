@@ -1,0 +1,15 @@
+{
+  "$schema": "http://json.schemastore.org/template",
+  "author": "mmg3",
+  "classifications": ["Architecture", "Hexagonal Architecture", "Web", "API"],
+  "identity": "mmg3.BasicHexagonal.ApiSolution",
+  "name": "Basic Hexagonal Architecture API",
+  "shortName": "basic-hexagonal",
+  "sourceName": "BasicHexagonal",
+  "preferNameDirectory": true,
+  "description": "ASP.NET Core API solution using a basic Hexagonal Architecture (Ports and Adapters) with Domain, Application, Infrastructure and API projects.",
+  "tags": {
+    "language": "C#",
+    "type": "solution"
+  }
+}

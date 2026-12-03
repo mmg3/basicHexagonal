@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <ItemGroup>
+    <ProjectReference Include="..\BasicHexagonal.Application\BasicHexagonal.Application.csproj" />
+    <ProjectReference Include="..\BasicHexagonal.Infrastructure\BasicHexagonal.Infrastructure.csproj" />
+    <PackageReference Include="MediatR" />
+  </ItemGroup>
+</Project>

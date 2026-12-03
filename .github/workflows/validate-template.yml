@@ -1,0 +1,26 @@
+name: Validate template
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Install local template
+        run: dotnet new install ./content/BasicHexagonal
+      - name: Generate sample solution
+        run: dotnet new basic-hexagonal --name TemplateValidation --output ./artifacts/TemplateValidation
+      - name: Restore
+        run: dotnet restore ./artifacts/TemplateValidation/TemplateValidation.sln
+      - name: Build
+        run: dotnet build ./artifacts/TemplateValidation/TemplateValidation.sln --no-restore
+      - name: Test
+        run: dotnet test ./artifacts/TemplateValidation/TemplateValidation.sln --no-build
