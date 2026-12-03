@@ -15,20 +15,8 @@ public sealed class ExamplesController(ISender sender) : ControllerBase
         CreateExample command,
         CancellationToken cancellationToken)
     {
-        try
-        {
-            var result = await sender.Send(command, cancellationToken);
-            return Created("api/examples", result);
-        }
-        catch (ArgumentException exception)
-        {
-            return BadRequest(new ProblemDetails
-            {
-                Title = "Invalid example",
-                Detail = exception.Message,
-                Status = StatusCodes.Status400BadRequest
-            });
-        }
+        var result = await sender.Send(command, cancellationToken);
+        return Created("api/examples", result);
     }
 
     [HttpGet]
