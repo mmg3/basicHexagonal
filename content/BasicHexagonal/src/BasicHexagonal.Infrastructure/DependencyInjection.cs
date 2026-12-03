@@ -1,18 +1,24 @@
 using BasicHexagonal.Application.Examples;
 using BasicHexagonal.Infrastructure.Persistence;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace BasicHexagonal.Infrastructure;
 
 public static class DependencyInjection
 {
-    /// <summary>
-    /// Registers Infrastructure adapters. Replace the in-memory adapter with
-    /// an implementation backed by your chosen persistence technology.
-    /// </summary>
-    public static IServiceCollection AddInfrastructure(this IServiceCollection services)
+    public static IServiceCollection AddInfrastructure(
+        this IServiceCollection services,
+        IConfiguration configuration)
     {
-        services.AddSingleton<IExampleRepository, InMemoryExampleRepository>();
+        var connectionString = configuration.GetConnectionString("DefaultConnection")
+            ?? "Data Source=basic-hexagonal.db";
+
+        services.AddDbContext<ExampleDbContext>(options =>
+            options.UseSqlite(connectionString));
+
+        services.AddScoped<IExampleRepository, EfExampleRepository>();
         return services;
     }
 }
