@@ -1,0 +1,16 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__DefaultConnection: "Data Source=/data/basic-hexagonal.db"
+      Jwt__SigningKey: "CHANGE_THIS_TO_A_SECURE_SECRET_OF_AT_LEAST_32_BYTES"
+    volumes:
+      - api-data:/data
+
+volumes:
+  api-data:
