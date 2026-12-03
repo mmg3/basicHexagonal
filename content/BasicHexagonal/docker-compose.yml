@@ -7,8 +7,11 @@ services:
       - "8080:8080"
     environment:
       ASPNETCORE_ENVIRONMENT: Development
-      ConnectionStrings__DefaultConnection: "Data Source=/data/basic-hexagonal.db"
-      Jwt__SigningKey: "CHANGE_THIS_TO_A_SECURE_SECRET_OF_AT_LEAST_32_BYTES"
+      Database__Provider: ${DATABASE_PROVIDER:-Sqlite}
+      ConnectionStrings__Sqlite: ${SQLITE_CONNECTION_STRING:-Data Source=/data/basic-hexagonal.db}
+      ConnectionStrings__SqlServer: ${SQLSERVER_CONNECTION_STRING:-Server=host.docker.internal;Database=BasicHexagonal;User Id=sa;Password=CHANGE_ME;TrustServerCertificate=True}
+      ConnectionStrings__PostgreSql: ${POSTGRESQL_CONNECTION_STRING:-Host=host.docker.internal;Port=5432;Database=basic_hexagonal;Username=postgres;Password=CHANGE_ME}
+      Jwt__SigningKey: ${JWT_SIGNING_KEY:-CHANGE_THIS_TO_A_SECURE_SECRET_OF_AT_LEAST_32_BYTES}
     volumes:
       - api-data:/data
 
