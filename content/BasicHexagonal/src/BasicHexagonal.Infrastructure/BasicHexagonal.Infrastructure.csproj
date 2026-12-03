@@ -3,5 +3,6 @@
     <ProjectReference Include="..\BasicHexagonal.Application\BasicHexagonal.Application.csproj" />
     <ProjectReference Include="..\BasicHexagonal.Domain\BasicHexagonal.Domain.csproj" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" />
   </ItemGroup>
 </Project>
