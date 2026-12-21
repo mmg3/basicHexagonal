@@ -1,33 +1,70 @@
-name: Validate template
+name: Build and validate templates
 
 on:
   push:
-    branches: [ "**" ]
+    branches: ["**"]
+    tags: ["v*"]
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
-  validate:
-    runs-on: ubuntu-latest
+  package:
+    runs-on: windows-latest
     env:
-      # The repository uses SHA-256 object IDs; checkout must initialize its
-      # temporary local repository with the same object format.
       GIT_DEFAULT_HASH: sha256
     steps:
       - uses: actions/checkout@v6
         with:
+          persist-credentials: false
           repository: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
           ref: ${{ github.event.pull_request.head.ref || github.ref_name }}
-      - uses: actions/setup-dotnet@v4
+      - name: Verify checkout
+        shell: pwsh
+        env:
+          EXPECTED: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          if ((git rev-parse HEAD) -ne $env:EXPECTED) { throw "Unexpected checkout revision" }
+      - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: 10.0.x
-      - name: Install local template
-        run: dotnet new install ./content/BasicHexagonal
-      - name: Generate sample solution
-        run: dotnet new basic-hexagonal --name TemplateValidation --output ./artifacts/TemplateValidation
-      - name: Restore
-        run: dotnet restore ./artifacts/TemplateValidation/TemplateValidation.sln
-      - name: Build
-        run: dotnet build ./artifacts/TemplateValidation/TemplateValidation.sln --no-restore
-      - name: Test
-        run: dotnet test ./artifacts/TemplateValidation/TemplateValidation.sln --no-build
+      - name: Build both packages
+        shell: pwsh
+        run: |
+          $version = ([xml](Get-Content BasicHexagonal.TemplatePack.csproj -Raw)).Project.PropertyGroup.Version
+          if ($env:GITHUB_REF_TYPE -eq 'tag' -and $env:GITHUB_REF_NAME -ne "v$version") {
+            throw "Tag must match the template version v$version"
+          }
+          dotnet pack BasicHexagonal.TemplatePack.csproj -c Release -o artifacts
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          ./scripts/New-VsTemplate.ps1
+      - name: Install NuGet template, validate VS manifests and test both outputs
+        shell: pwsh
+        run: ./scripts/Test-Packages.ps1 -Package (Get-Item artifacts/*.nupkg).FullName
+      - uses: actions/upload-artifact@v4
+        with:
+          name: basic-hexagonal
+          if-no-files-found: error
+          path: |
+            artifacts/*.nupkg
+            artifacts/BasicHexagonal.VisualStudio.zip
+
+  release:
+    needs: package
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: basic-hexagonal
+      - name: Publish validated assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" \
+            --verify-tag --title "Basic Hexagonal $GITHUB_REF_NAME" \
+            --generate-notes *.nupkg BasicHexagonal.VisualStudio.zip

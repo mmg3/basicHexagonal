@@ -8,14 +8,18 @@
     <Description>ASP.NET Core .NET 10 solution template using basic Hexagonal Architecture (Ports and Adapters).</Description>
     <PackageTags>dotnet-new;template;hexagonal;clean-architecture;aspnetcore</PackageTags>
     <IncludeContentInPack>true</IncludeContentInPack>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
     <IncludeBuildOutput>false</IncludeBuildOutput>
     <ContentTargetFolders>content</ContentTargetFolders>
     <IsPackable>true</IsPackable>
     <NoDefaultExcludes>true</NoDefaultExcludes>
   </PropertyGroup>
   <ItemGroup>
-    <Content Include="content\BasicHexagonal\**\*"
+    <None Update="README.md" Pack="true" PackagePath="/" />
+    <Content Exclude="**/bin/**;**/obj/**;**/.vs/**;**/*.user;**/*.db;**/*.db-*;**/TestResults/**;**/.env" Include="content\BasicHexagonal\**\*"
              Pack="true"
-             PackagePath="content\BasicHexagonal\%(RecursiveDir)%(Filename)%(Extension)" />
+             PackagePath="content\BasicHexagonal\" />
   </ItemGroup>
 </Project>
